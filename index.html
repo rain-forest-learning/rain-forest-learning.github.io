@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Games</title>
+  <meta name="description" content="個人開発のゲームを公開しているページです。">
+  <style>
+    :root {
+      --bg: #0b111a;
+      --card: #151d2a;
+      --text: #e8edf3;
+      --sub: #9aa7b8;
+      --accent: #4da3ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      line-height: 1.6;
+    }
+    header, main, footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+    h1 { margin: 0 0 4px; font-size: 1.8rem; }
+    .lead { margin: 0; color: var(--sub); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .card {
+      display: block;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      color: inherit;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+    }
+    .card:hover, .card:focus-visible {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, .4);
+      outline: 2px solid var(--accent);
+    }
+    .thumb {
+      aspect-ratio: 16 / 9;
+      background: #202b3d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--sub);
+      font-size: .9rem;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .info { padding: 12px 16px 16px; }
+    .info h2 { margin: 0 0 4px; font-size: 1.1rem; }
+    .info p { margin: 0; color: var(--sub); font-size: .9rem; }
+    .soon { opacity: .6; pointer-events: none; }
+    footer { color: var(--sub); font-size: .85rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Games</h1>
+    <p class="lead">ブラウザですぐ遊べるゲームを公開しています。</p>
+  </header>
+
+  <main>
+    <section class="grid" aria-label="ゲーム一覧">
+
+      <!-- ゲームを追加するときは、下のブロックをコピーして書き換えます -->
+      <!-- href は相対パスにしてください(先頭に / を付けない) -->
+      <a class="card" href="games/sample/index.html">
+        <div class="thumb">
+          <!-- 画像がある場合は <img src="games/sample/thumb.jpg" alt="サンプルゲーム"> に置き換え -->
+          サムネイル
+        </div>
+        <div class="info">
+          <h2>サンプルゲーム</h2>
+          <p>ここにゲームの短い説明を書きます。</p>
+        </div>
+      </a>
+
+      <div class="card soon" aria-disabled="true">
+        <div class="thumb">Coming soon</div>
+        <div class="info">
+          <h2>次回作</h2>
+          <p>制作中です。</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> rain-forest-learning
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
